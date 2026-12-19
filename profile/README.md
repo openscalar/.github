@@ -6,10 +6,10 @@ per-user quotas, broker-slot pinning, a typed SDK, an MCP server, and agent
 skills for AI agents.
 
 ```
-clients                                node (private)                    brokers
-───────                                ──────────────                    ───────
+clients                               node (private)                      brokers
+───────                               ──────────────                      ───────
 SDK / MCP / REST / UDP / gRPC  ───▶  scalarfxd  ──MT5 wire protocol──▶  MT5 servers
-                                      multi-user, slots, quota          (demo & real)
+                                      multi-user, slots, quota            (demo & real)
                                       SQLite primary, PG mirror
 ```
 
