@@ -67,7 +67,7 @@ use scalarfx_sdk::{Client, MarketOrderRequest};
 
 #[tokio::main]
 async fn main() -> Result<(), scalarfx_sdk::SdkError> {
-    let client = Client::new("http://127.0.0.1:1337", "your-api-key")?;
+    let client = Client::new("https://scalarfx.xyz", "your-api-key")?;
     let acct = client.account().await?;
     println!("balance {:.2} {}", acct.balance, acct.currency);
 
@@ -91,15 +91,9 @@ multi-broker fan-out examples.
 
 ### MCP
 
-Run the MCP daemon next to a scalarfx node:
-
-```sh
-SCALARFX_API_KEY="scalarfx_..." ./scalarfx_mcpd   # listens on 127.0.0.1:13380
-```
-
-Point any MCP client at it. Clients may send `Authorization: Bearer <api key>`
-to act as a specific user — the header overrides the server's env-bound key
-per call; without a header, the env key is used:
+The hosted MCP server is at `https://mcp.scalarfx.xyz/mcp` — a pure provider:
+every client sends its own `Authorization: Bearer <api key>`, and that key
+decides whose broker accounts are reachable per call:
 
 ```json
 {
