@@ -124,9 +124,10 @@ git clone https://github.com/openscalar/scalarfx_skills
 cp -r scalarfx_skills/skills/scalarfx-* ~/.claude/skills/
 ```
 
-Five skills: setup & bootstrap, market data, trade execution (with destructive-
-call safety rules), broker management, and market analysis (indicator
-computation, trend structure, risk sizing).
+Six skills: setup & bootstrap, market data, trade execution (with destructive-
+call safety rules), broker management, market analysis (indicator computation,
+trend structure, risk sizing), and trade journal (performance review from deal
+history).
 
 ## Requirements
 
