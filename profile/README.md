@@ -2,8 +2,8 @@
 
 **scalarfx** — a multi-user MetaTrader 5 core-node relay: one typed API surface
 (REST / WebSocket / UDP / gRPC) in front of many MT5 broker accounts, with
-per-user quotas, broker-slot pinning, a typed SDK, and an MCP server for AI
-agents.
+per-user quotas, broker-slot pinning, a typed SDK, an MCP server, and agent
+skills for AI agents.
 
 ```
 clients                                node (private)                    brokers
@@ -47,7 +47,10 @@ Dependency direction (one-way): node → `scalarfx_core` (private) →
   multi-pass `close_all` sweep.
 - **AI-ready** — the MCP server exposes every operation as a tool with
   JSON Schema parameters, read-only/destructive annotations, and per-call
-  slot pinning; the API key stays server-side.
+  slot pinning; requests authenticate per call via
+  `Authorization: Bearer <api key>` (env-bound key as fallback). Agent Skills
+  for safe trading workflows and grounded market analysis ship in
+  [scalarfx_skills](https://github.com/openscalar/scalarfx_skills).
 - **SQLite primary, PostgreSQL mirror** — every read/write goes through
   SQLite; writes mirror to PostgreSQL in real time when configured.
 
@@ -88,19 +91,48 @@ multi-broker fan-out examples.
 
 ### MCP
 
-Run the MCP daemon next to a scalarfx node and point any MCP client at it:
+Run the MCP daemon next to a scalarfx node:
 
 ```sh
 SCALARFX_API_KEY="scalarfx_..." ./scalarfx_mcpd   # listens on 127.0.0.1:13380
 ```
 
+Point any MCP client at it. Clients may send `Authorization: Bearer <api key>`
+to act as a specific user — the header overrides the server's env-bound key
+per call; without a header, the env key is used:
+
 ```json
-{ "mcpServers": { "scalarfx": { "url": "http://127.0.0.1:13380/mcp" } } }
+{
+  "mcp": {
+    "scalarfx": {
+      "type": "remote",
+      "url": "https://mcp.scalarfx.xyz/mcp",
+      "enabled": true,
+      "headers": {
+        "Authorization": "Bearer scalarfx_..."
+      }
+    }
+  }
+}
 ```
 
 28 tools: `health`, `version`, `account`, market data, positions/orders,
 checks & calcs, trading (`open_market`, `place_pending`, `close_all`, …), and
 broker management (`add_broker`, `edit_broker`, `delete_broker`).
+
+### Agent skills
+
+Copy the skills into your agent's skills directory (Claude Code
+`~/.claude/skills`, OpenCode `~/.config/opencode/skill`):
+
+```sh
+git clone https://github.com/openscalar/scalarfx_skills
+cp -r scalarfx_skills/skills/scalarfx-* ~/.claude/skills/
+```
+
+Five skills: setup & bootstrap, market data, trade execution (with destructive-
+call safety rules), broker management, and market analysis (indicator
+computation, trend structure, risk sizing).
 
 ## Requirements
 
