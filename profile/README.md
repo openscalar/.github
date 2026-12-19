@@ -25,7 +25,7 @@ the public surface is everything below.
 | [scalarfx_api](https://github.com/openscalar/scalarfx_api) | `scalarfx_api` | [![crates.io](https://img.shields.io/crates/v/scalarfx_api.svg)](https://crates.io/crates/scalarfx_api) | Client-facing API boundary: 28 REST operations, 2 WebSocket streams, UDP + gRPC transports, DTOs, operation traits — zero broker-wire knowledge |
 | [scalarfx_db](https://github.com/openscalar/scalarfx_db) | `scalarfx_db` | [![crates.io](https://img.shields.io/crates/v/scalarfx_db.svg)](https://crates.io/crates/scalarfx_db) | Persistence: users, broker accounts, API keys — SQLite primary store, PostgreSQL real-time mirror |
 | [scalarfx_sdk](https://github.com/openscalar/scalarfx_sdk) | `scalarfx_sdk` | [![crates.io](https://img.shields.io/crates/v/scalarfx_sdk.svg)](https://crates.io/crates/scalarfx_sdk) | Typed REST + WebSocket client SDK — full API surface, slot pinning, retry policy |
-| [scalarfx_mcp](https://github.com/openscalar/scalarfx_mcp) | `scalarfx_mcp` | *(not published)* | MCP server (`scalarfx_mcpd`) over streamable HTTP — 30 tools covering the full API |
+| [scalarfx_mcp](https://github.com/openscalar/scalarfx_mcp) | `scalarfx_mcp` | [![crates.io](https://img.shields.io/crates/v/scalarfx_mcp.svg)](https://crates.io/crates/scalarfx_mcp) | MCP server (`scalarfx_mcpd`) over streamable HTTP — 30 tools covering the full API |
 | [scalarfx_skills](https://github.com/openscalar/scalarfx_skills) | *(Agent Skills)* | — | Skills for AI agents: safe MCP trading workflows + grounded market analysis |
 
 Dependency direction (one-way): node → `scalarfx_core` (private) →
